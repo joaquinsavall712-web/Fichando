@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243b">
+  <title>Fichando - Time Work</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f4f8;
+      color: #172b42;
+    }
+    header {
+      background: #10243b;
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 30px; }
+    header p { margin-bottom: 0; color: #c5d5e8; }
+    main {
+      max-width: 430px;
+      margin: 35px auto;
+      padding: 25px;
+    }
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px #00000012;
+    }
+    h2 { text-align: center; }
+    label { display: block; margin: 18px 0 8px; }
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ccd5df;
+      border-radius: 9px;
+      font-size: 20px;
+      text-align: center;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 9px;
+      font-size: 17px;
+      font-weight: bold;
+      margin-top: 14px;
+      cursor: pointer;
+    }
+    .entrada { background: #16865b; color: white; }
+    .salida { background: #dce5ef; color: #172b42; }
+    #mensaje {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      color: #718096;
+      font-size: 13px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FICHANDO</h1>
+    <p>TIME WORK · Control de asistencia</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Registro de asistencia</h2>
+      <p style="text-align:center">
+        Ingresá tu PIN para continuar.
+      </p>
+
+      <label for="pin">PIN del empleado</label>
+      <input
+        id="pin"
+        type="password"
+        inputmode="numeric"
+        maxlength="8"
+        placeholder="Ingresá tu PIN"
+      >
+
+      <button class="entrada" onclick="marcar('Entrada')">
+        MARCAR ENTRADA
+      </button>
+
+      <button class="salida" onclick="marcar('Salida')">
+        MARCAR SALIDA
+      </button>
+
+      <div id="mensaje"></div>
+    </section>
+
+    <footer>
+      Fichando · Time Work
+    </footer>
+  </main>
+
+  <script>
+    function marcar(tipo) {
+      const pin = document.getElementById("pin").value;
+      const mensaje = document.getElementById("mensaje");
+
+      if (!pin) {
+        mensaje.textContent = "Ingresá tu PIN.";
+        return;
+      }
+
+      mensaje.textContent =
+        "Interfaz de prueba. La conexión de fichadas se configurará próximamente.";
+
+      document.getElementById("pin").value = "";
+    }
+  </script>
+</body>
+</html>
